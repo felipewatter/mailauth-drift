@@ -209,7 +209,7 @@ Resultados de execução atualizados **somente após rodar o Actions remoto**. N
 
 ## 9. Publicação e cadeia de confiança
 
-A publicação de manutenção `v0.1.1` foi configurada no [workflow dedicado](.github/workflows/publish-v0.1.1.yml), **apenas após** o GitHub Actions CI aprovar um push na branch principal:
+A publicação de manutenção `v0.1.2` foi configurada no [workflow dedicado](.github/workflows/publish-v0.1.2.yml), **apenas após** o GitHub Actions CI aprovar um push na branch principal:
 
 1. aceita apenas `workflow_run` concluído com sucesso, de `push` no `main` do **mesmo repositório**;
 2. faz checkout do SHA exato cujo CI passou (sem depender de artefatos de PR);
