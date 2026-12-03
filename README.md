@@ -16,7 +16,7 @@ Projeto de segurança defensiva / DevSecOps de **Felipe Watter** · [GitHub](htt
 
 </div>
 
-> **Estado: v0.1.0 (experimental, sem auditoria independente).** O projeto não consulta DNS público, não faz requisições HTTP, não usa credenciais, não valida assinaturas DKIM e não executa o algoritmo completo de SPF ou DMARC. Recebe *snapshots* locais de políticas. Seus resultados são sinais de revisão, **não provas de exploração ou de conformidade**.
+> **Estado: experimental, sem auditoria independente.** Consulte a [release atual](https://github.com/felipewatter/mailauth-drift/releases/latest). O projeto não consulta DNS público, não faz requisições HTTP, não usa credenciais, não valida assinaturas DKIM e não executa o algoritmo completo de SPF ou DMARC. Recebe *snapshots* locais de políticas. Seus resultados são sinais de revisão, **não provas de exploração ou de conformidade**.
 
 ## Sumário
 
@@ -209,13 +209,13 @@ Resultados de execução atualizados **somente após rodar o Actions remoto**. N
 
 ## 9. Publicação e cadeia de confiança
 
-O fluxo inicial foi construído para publicar `v0.1.0` **apenas após** o GitHub Actions CI aprovar um push na branch principal. O workflow [Release](.github/workflows/release.yml):
+A publicação de manutenção `v0.1.1` foi configurada no [workflow dedicado](.github/workflows/publish-v0.1.1.yml), **apenas após** o GitHub Actions CI aprovar um push na branch principal:
 
 1. aceita apenas `workflow_run` concluído com sucesso, de `push` no `main` do **mesmo repositório**;
 2. faz checkout do SHA exato cujo CI passou (sem depender de artefatos de PR);
 3. verifica que `main` ainda aponta para aquele SHA;
-4. cria ZIP fonte reprodutível e valida CRC/SHA-256;
-5. cria uma tag sem movê-la e um release com ZIP e SHA-256; se o release já existe, não o altera.
+4. gera wheel e sdist e calcula SHA-256 dos artefatos;
+5. cria a tag e a release com os artefatos e `SHA256SUMS`; se a release já existe, não a altera.
 
 O token do CI é `contents: read`. Somente o job final da publicação tem `contents: write`; os Actions externos usam SHAs fixos. A publicação também depende de o administrador manter Actions e permissões de release habilitados no repositório. **Não há publicação no PyPI**.
 
