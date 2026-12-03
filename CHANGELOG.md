@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.2] - 2026-12-03
+
+- Update documentation of the gated publication pipeline and retire obsolete release workflow.
+
 ## v0.1.0 — Initial public release
 
 - Python 3.11+ offline CLI to analyze policy snapshots without DNS or SMTP access.
